@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Scan #{{ scan.id }} — {{ scan.target }}</h2>
+  <p><strong>Scanned at:</strong> {{ scan.scanned_at }}</p>
+
+  <p>
+    <a class="btn" href="{{ url_for('export_csv', scan_id=scan.id) }}">Export CSV</a>
+    <a class="btn" href="{{ url_for('export_pdf', scan_id=scan.id) }}">Export PDF</a>
+  </p>
+
+  <h3>Open ports</h3>
+  {% if scan.ports is mapping and scan.ports.error %}
+    <p class="err">{{ scan.ports.error }}</p>
+  {% elif scan.ports %}
+    <table class="detail-table"><thead><tr><th>Port</th><th>State</th><th>Service</th><th>Product</th><th>Version</th></tr></thead><tbody>
+      {% for p in scan.ports %}
+        <tr>
+          <td>{{ p.port }}</td>
+          <td>{{ p.state }}</td>
+          <td>{{ p.service }}</td>
+          <td>{{ p.product }}</td>
+          <td>{{ p.version }}</td>
+        </tr>
+      {% endfor %}
+    </tbody></table>
+  {% else %}
+    <p>No port info.</p>
+  {% endif %}
+
+  <h3>HTTP / Security headers</h3>
+  {% if scan.headers is mapping and scan.headers.error %}
+    <p class="err">{{ scan.headers.error }}</p>
+  {% elif scan.headers %}
+    <table class="detail-table"><thead><tr><th>Header</th><th>Value</th></tr></thead><tbody>
+      {% for k,v in scan.headers.items() %}
+        <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+  {% else %}
+    <p>No header info.</p>
+  {% endif %}
+
+  <h3>GeoIP</h3>
+  {% if scan.geoip %}
+    <pre>{{ scan.geoip | tojson(indent=2) }}</pre>
+  {% else %}
+    <p>No geoip info.</p>
+  {% endif %}
+</section>
+{% endblock %}
+

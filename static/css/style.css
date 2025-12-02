@@ -1,0 +1,128 @@
+/* static/css/style.css */
+/* Dark ghost theme */
+:root{
+  --bg:#071017;
+  --panel:#0e1720;
+  --muted:#9aa8b2;
+  --accent:#a6ffcb; /* eerie green */
+  --glow: rgba(166,255,203,0.14);
+  --ghost:#cfeef0;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(166,255,203,0.03), transparent),
+              linear-gradient(180deg,#02040a 0%, var(--bg) 100%);
+  color:var(--ghost);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  padding:30px;
+}
+
+.ghost-shell{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+.gh-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.gh-header h1{
+  margin:0;
+  font-size:32px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent);
+  text-shadow: 0 0 10px rgba(166,255,203,0.12), 0 12px 30px rgba(0,0,0,0.6);
+}
+.gh-header nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:6px;
+}
+.gh-header nav a:hover{
+  background:var(--glow);
+  color:var(--accent);
+}
+
+/* main content */
+.gh-main{ display:grid; gap:16px; grid-template-columns: 1fr; }
+
+/* Cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  border:1px solid rgba(255,255,255,0.03);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 6px 30px rgba(2,6,12,0.6);
+}
+
+/* forms */
+.scan-form{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.scan-form input{
+  padding:12px 14px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--ghost);
+  border-radius:8px;
+  min-width:220px;
+  outline:none;
+}
+.controls{ display:flex; gap:8px; align-items:center; }
+
+.btn{
+  padding:10px 16px;
+  background:linear-gradient(180deg, rgba(166,255,203,0.08), rgba(166,255,203,0.03));
+  color:var(--accent);
+  border:1px solid rgba(166,255,203,0.12);
+  border-radius:8px;
+  cursor:pointer;
+  box-shadow: 0 6px 24px rgba(2,6,12,0.6);
+}
+.btn:hover{ transform:translateY(-2px); }
+
+/* recent list */
+.recent-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.recent-list li{ display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
+.recent-list a{ color:var(--accent); text-decoration:none; }
+.time{ color:var(--muted); font-size:12px; }
+
+/* tables */
+.scan-table, .detail-table{ width:100%; border-collapse:collapse; color:var(--ghost); }
+.scan-table th, .scan-table td, .detail-table th, .detail-table td{ padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.03); text-align:left; font-size:14px; }
+.scan-table thead th{ color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+
+/* footer */
+.gh-footer{ margin-top:18px; color:var(--muted); font-size:13px; text-align:center; }
+
+/* flash */
+.flash-container{ margin-bottom:10px; }
+.flash{ padding:10px 12px; border-radius:8px; margin-bottom:6px; }
+.flash.error{ background: rgba(255,40,40,0.06); color:#ff9ea0; border:1px solid rgba(255,40,40,0.08); }
+.flash.info{ background: rgba(166,255,203,0.03); color:var(--accent); border:1px solid rgba(166,255,203,0.06); }
+
+/* small details */
+.link{ color:var(--accent); text-decoration:none; }
+.err{ color:#ff9ea0; }
+
+/* gentle ghostly glow animation for header */
+@keyframes floaty {
+  0% { text-shadow: 0 0 4px rgba(166,255,203,0.06), 0 8px 30px rgba(0,0,0,0.6); transform: translateY(0); }
+  50% { text-shadow: 0 0 18px rgba(166,255,203,0.14), 0 18px 40px rgba(0,0,0,0.6); transform: translateY(-6px); }
+  100% { text-shadow: 0 0 4px rgba(166,255,203,0.06), 0 8px 30px rgba(0,0,0,0.6); transform: translateY(0); }
+}
+.glow{ animation: floaty 6s ease-in-out infinite; }
+
+/* responsive */
+@media (max-width:700px){
+  .scan-form{ flex-direction:column; align-items:stretch; }
+  .controls{ justify-content:flex-start; }
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Quick Scan</h2>
+  <form method="POST" class="scan-form">
+    <input name="target" placeholder="example.com or 192.168.1.10" required />
+    <input name="ports" placeholder="ports range e.g. 1-65535" value="1-65535" />
+    <select name="timing">
+      <option value="-T4" selected>T4 (faster)</option>
+      <option value="-T5">T5 (very fast / aggressive)</option>
+      <option value="-T3">Normal Scan (T3)</option> 
+    </select>
+   <div class="controls">
+      <button type="submit" class="btn">Scan</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Recent Scans</h3>
+  <canvas id="recentChart" width="600" height="160"></canvas>
+
+  <ul class="recent-list">
+    {% for s in recent %}
+      <li><a href="{{ url_for('scan_detail', scan_id=s.id) }}">{{ s.target }}</a> <span class="time">{{ s.scanned_at }}</span></li>
+    {% else %}
+      <li>No scans yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<script>
+  const chartData = {{ chart_data | safe }};
+  window.renderRecentChart && window.renderRecentChart(chartData);
+</script>
+{% endblock %}
+
